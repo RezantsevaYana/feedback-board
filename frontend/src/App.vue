@@ -1,4 +1,8 @@
 <template>
+  <p v-if="isDemo" class="container" role="note">
+    Демо · тестовые данные · изменения сбрасываются после обновления страницы.
+    <RouterLink to="/demo">Открыть доску</RouterLink>
+  </p>
   <ImpersonationBanner />
   <RouterView />
   <footer v-if="route.name !== 'home'" class="container legal-footer" :class="{ 'legal-footer-board': route.name === 'board' }">
@@ -19,7 +23,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { RouterView, useRoute } from 'vue-router'
+import { RouterLink, RouterView, useRoute } from 'vue-router'
 import AppIcon from '@/shared/ui/AppIcon.vue'
 import LegalLinks from '@/shared/components/LegalLinks.vue'
 import ServiceFeedback from '@/shared/components/ServiceFeedback.vue'
@@ -30,6 +34,7 @@ import ImpersonationBanner from '@/shared/components/ImpersonationBanner.vue'
 import { useNotificationStore } from '@/store/modals/useNotificationStore'
 import { useRoleSync } from '@/shared/composables/useRoleSync'
 
+const isDemo = import.meta.env.VITE_DEMO === 'true'
 const notification = useNotificationStore()
 useRoleSync()
 

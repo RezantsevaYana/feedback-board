@@ -59,6 +59,10 @@ export function onForbidden(listener: () => void): () => void {
 
 // HTTP core for the modules in api/*: components and stores call those modules, not this function.
 export async function request<T>(path: string, opts: RequestOptions = {}): Promise<T> {
+  if (import.meta.env.VITE_DEMO === 'true') {
+    const { demoRequest } = await import('@/demo/api')
+    return demoRequest<T>(path, opts)
+  }
   const method = opts.method ?? 'GET'
   const sameOrigin = !opts.origin
   const url = new URL(`/api${path}`, opts.origin ?? location.origin)

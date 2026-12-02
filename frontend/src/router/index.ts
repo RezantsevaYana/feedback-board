@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory, createWebHashHistory } from 'vue-router'
 import BoardPage from '@/pages/board/BoardPage.vue'
 import HomePage from '@/pages/home/HomePage.vue'
 import LegalDocumentPage from '@/pages/legal/LegalDocumentPage.vue'
@@ -19,7 +19,9 @@ import AppShell from '@/shared/components/AppShell.vue'
 import { useAuthStore } from '@/store/auth/useAuthStore'
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: import.meta.env.VITE_DEMO === 'true'
+    ? createWebHashHistory(import.meta.env.BASE_URL)
+    : createWebHistory(import.meta.env.BASE_URL),
   routes: [
     { path: '/', name: 'home', component: HomePage },
     { path: '/privacy', name: 'privacy', component: LegalDocumentPage, props: { documentKey: 'privacy' } },

@@ -104,3 +104,26 @@ docker compose exec frontend npm run lint
 - `docs/BACKLOG.md` — идеи и отложенные решения (что обсудить, прежде чем брать в работу)
 - `docs/prototype.html` — кликабельный прототип и схемы работы сервиса
 - `frontend/demo/roles-prototype.html` и `roles-checklist.html` — флоу ролей и чеклист их ручной проверки (http://localhost:5175/roles-checklist.html)
+
+## Демо на GitHub Pages
+
+Отдельная демо-сборка работает без Laravel и базы данных. Доступны публичная доска,
+канбан, поиск, фильтры, рейтинги, голосование и создание предложений со скриншотами.
+Данные тестовые; все изменения сбрасываются при обновлении страницы. Вход, настройки,
+отправка писем и серверная админка требуют полной версии и в демо недоступны.
+
+```bash
+cd frontend
+npm ci
+npm run build:demo
+npm run preview
+```
+
+Откройте показанный Vite адрес с путём `/feedback-board/#/demo`.
+Демо включается только через `--mode demo`; обычная сборка продолжает работать с API.
+
+Для публикации в настройках репозитория **Settings → Pages → Source** выберите
+**GitHub Actions**. Workflow `.github/workflows/pages.yml` публикует демо при push
+в `main`; его также можно запустить вручную на вкладке Actions.
+После успешного workflow доска доступна по адресу:
+https://rezantsevayana.github.io/feedback-board/#/demo

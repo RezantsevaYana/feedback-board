@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "run-p type-check \"build-only {@}\" widget:build --",
     "preview": "vite preview",
+    "build:demo": "vue-tsc --build && vite build --mode demo --base=/feedback-board/",
     "build-only": "vite build",
     "widget:build": "vite build --config vite.widget.config.ts",
     "widget:watch": "vite build --config vite.widget.config.ts --watch",
